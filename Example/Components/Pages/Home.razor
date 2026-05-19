@@ -1,0 +1,87 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using BlazorLoadingIndicator
+<PageTitle>Blazor Loading Indicator</PageTitle>
+<div style="padding:20px;">
+    <h3>Blazor Loading Indicator</h3>
+    <div style="display: flex; flex-direction: column; gap: 20px; width: fit-content;">
+        <button @onclick="showDefault">Show Default Indicator</button>
+        <button @onclick="showCustom">Show Custom Indicator</button>
+    </div>
+    <div>
+    <hr />
+    <h4>Code</h4>
+    <pre>
+@@using BlazorLoadingIndicator
+
+&lt;button @@onclick="showDefault"&gt;Show Default Indicator&lt;/button&gt;
+&lt;button @@onclick="showCustom"&gt;Show Custom Indicator&lt;/button&gt;
+
+&lt;LoadingIndicator @@ref="indicatorDefault" BackgroundColor="#00000020" /&gt;
+
+&lt;LoadingIndicator @@ref="indicatorCustom" BackgroundColor="#00000020"&gt;
+    &lt;CustomIndicator&gt;
+        &lt;div style="position:fixed; top:0; left:0; width:100vw; height:100vh; display:flex; justify-content:center; align-items:center;"&gt;
+            &lt;span style="font-size:24px; color:blue;"&gt;Loading...&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/CustomIndicator&gt;
+&lt;/LoadingIndicator&gt;
+@@code
+{
+    private LoadingIndicator indicatorDefault = default!;
+    private LoadingIndicator indicatorCustom = default!;
+    private void showDefault()
+    {
+        indicatorDefault.ShowIndicator();
+        _ = Task.Run(async () =&gt;
+        {
+            await Task.Delay(2000);
+            indicatorDefault.HideIndicator();
+        });
+    }
+    private void showCustom()
+    {
+        indicatorCustom.ShowIndicator();
+        _ = Task.Run(async () =&gt;
+        {
+            await Task.Delay(2000);
+            indicatorCustom.HideIndicator();
+        });
+    }
+}
+        </pre>
+    </div>
+</div>
+
+<LoadingIndicator @ref="indicatorDefault" BackgroundColor="#00000020" />
+
+<LoadingIndicator @ref="indicatorCustom" BackgroundColor="#00000020">
+    <CustomIndicator>
+        <div style="position:fixed; top:0; left:0; width:100vw; height:100vh; display:flex; justify-content:center; align-items:center;">
+            <span style="font-size:24px; color:blue;">Loading...</span>
+        </div>
+    </CustomIndicator>
+</LoadingIndicator>
+@code
+{
+    private LoadingIndicator indicatorDefault = default!;
+    private LoadingIndicator indicatorCustom = default!;
+    private void showDefault()
+    {
+        indicatorDefault.ShowIndicator();
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(2000);
+            indicatorDefault.HideIndicator();
+        });
+    }
+    private void showCustom()
+    {
+        indicatorCustom.ShowIndicator();
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(2000);
+            indicatorCustom.HideIndicator();
+        });
+    }
+}

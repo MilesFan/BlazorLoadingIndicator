@@ -1,0 +1,44 @@
+﻿@using Microsoft.JSInterop
+<div id="@Id" style="display:none;position:fixed; top:0; left:0; width:100%; height:100%; z-index:99999; cursor:wait;@(string.IsNullOrEmpty(BackgroundColor)? "":$"background-color:{BackgroundColor};")">
+    @if (CustomIndicator!=null)
+    {
+        @CustomIndicator
+    }
+    else
+    {
+        <span class="loader-loop"></span>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public string BackgroundColor { get; set; } = "#00000020";
+
+    private string Id = "LoadingIndicator" + Guid.NewGuid().ToString();
+
+    [Inject]
+    private IJSRuntime jsRuntime { get; set; } = default!;
+
+    [Parameter]
+    public RenderFragment? CustomIndicator { get; set; }
+
+    private bool Show = false;
+
+    public void ShowIndicator()
+    {
+        ToggleIndicator(true);
+    }
+    public void HideIndicator()
+    {
+        ToggleIndicator(false);
+    }
+    public void ToggleIndicator(bool Show)
+    {
+        this.Show = Show;
+        _ = Task.Run(async () =>
+        {
+            string script = "let element = document.getElementById('" + Id + "'); if (element) { element.style.setProperty('display', '" + (Show == true ? "block" : "none") + "', 'important'); }";
+            await jsRuntime.InvokeVoidAsync("eval", script);
+        });
+    }
+}
